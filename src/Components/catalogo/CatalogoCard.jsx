@@ -1,0 +1,25 @@
+import { Link } from "react-router-dom"
+import "../../Styles/catalogo.css"
+
+const CatalogoCard = ({productos}) =>{
+    return(
+        <>
+            <article className="card">
+                <img src={productos.img} alt={productos.nombre}/>
+                <div className="card-content">
+                    <h3 className="card-title">{productos.nombre}</h3>
+                    <div className="price-stock">
+                        <span className="price">${productos.precio}</span>
+                        <span className="stock">Stock: {productos.stock}</span>
+                    </div>
+                    <Link to={`/sticker/${productos.id}`} className="btn">Ver calco</Link>
+                </div>
+            </article>
+        </>
+    )
+}
+export default CatalogoCard
+
+
+// id, img, nombre, precio, stock, descripcion, categoria
+
